@@ -1,6 +1,5 @@
-
 from flask import (
-    Flask, render_template, request, redirect,
+    Flask, render_template, render_template_string, request, redirect,
     url_for, session, flash, abort
 )
 from flask_sqlalchemy import SQLAlchemy
@@ -835,8 +834,11 @@ def page_not_found(error):
 
 # ---------------- RUN APPLICATION ----------------
 
-if __name__ == "__main__":
-    with app.app_context():
-        init_db()
+# Initialize database whenever the application is loaded,
+# including when it is started by Gunicorn on Render.
+with app.app_context():
+    init_db()
 
+
+if __name__ == "__main__":
     app.run(debug=True, port=5002)
