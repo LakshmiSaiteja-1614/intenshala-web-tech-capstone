@@ -1,0 +1,370 @@
+
+{% extends "base.html" %}
+
+{% block title %}Dashboard | Internshala{% endblock %}
+
+{% block content %}
+
+<style>
+.dashboard-head {
+    margin-bottom: 28px;
+}
+
+.dashboard-head h1 {
+    font-size: 36px;
+    margin: 12px 0;
+}
+
+.dashboard-stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+    gap: 18px;
+    margin: 25px 0;
+}
+
+.dashboard-card {
+    background: white;
+    border: 1px solid #e5eaf2;
+    border-radius: 16px;
+    padding: 22px;
+    box-shadow: 0 5px 20px rgba(20, 43, 80, 0.04);
+}
+
+.dashboard-card span {
+    color: #64748b;
+    font-size: 14px;
+}
+
+.dashboard-card strong {
+    display: block;
+    font-size: 30px;
+    margin-top: 12px;
+    color: #183b70;
+}
+
+.progress-track {
+    height: 10px;
+    background: #e2e8f0;
+    border-radius: 20px;
+    overflow: hidden;
+    margin-top: 15px;
+}
+
+.progress-fill {
+    height: 100%;
+    background: #1684ed;
+    border-radius: 20px;
+}
+
+.dashboard-section {
+    margin-top: 38px;
+}
+
+.dashboard-section h2 {
+    font-size: 23px;
+}
+
+.dashboard-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 20px;
+}
+
+.quick-link {
+    display: inline-block;
+    padding: 12px 18px;
+    background: #eaf3ff;
+    color: #1267c5;
+    text-decoration: none;
+    border-radius: 9px;
+    font-weight: 600;
+}
+
+.status-badge {
+    display: inline-block;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.status-pending {
+    background: #fff3cd;
+    color: #946200;
+}
+
+.status-reviewed {
+    background: #dbeafe;
+    color: #1d4ed8;
+}
+
+.status-accepted {
+    background: #dcfce7;
+    color: #166534;
+}
+
+.status-rejected {
+    background: #fee2e2;
+    color: #991b1b;
+}
+
+.recommendation-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 18px;
+}
+
+.recommendation-card {
+    background: white;
+    border: 1px solid #e5eaf2;
+    border-radius: 14px;
+    padding: 20px;
+}
+
+.recommendation-card h3 {
+    margin: 10px 0;
+    color: #183b70;
+}
+
+.recommendation-card p {
+    color: #64748b;
+    font-size: 14px;
+}
+
+.recommendation-card a {
+    color: #087bea;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+@media(max-width: 600px) {
+    .dashboard-head h1 {
+        font-size: 28px;
+    }
+}
+</style>
+
+{% set ns = namespace(completed=0) %}
+
+{% if profile %}
+    {% if profile.college %}{% set ns.completed = ns.completed + 1 %}{% endif %}
+    {% if profile.degree %}{% set ns.completed = ns.completed + 1 %}{% endif %}
+    {% if profile.graduation_year %}{% set ns.completed = ns.completed + 1 %}{% endif %}
+    {% if profile.skills %}{% set ns.completed = ns.completed + 1 %}{% endif %}
+    {% if profile.resume_link %}{% set ns.completed = ns.completed + 1 %}{% endif %}
+{% endif %}
+
+{% set profile_percent = (ns.completed * 20) %}
+
+<section class="dashboard-head">
+
+    <span class="eyebrow">STUDENT SPACE</span>
+
+    <h1>Welcome, {{ current_user }}!</h1>
+
+    <p class="muted">
+        Your career journey starts here. Keep learning and exploring opportunities.
+    </p>
+
+    <div class="dashboard-actions">
+        <a class="button" href="{{ url_for('internships') }}">
+            Explore Internships
+        </a>
+
+        <a class="quick-link" href="{{ url_for('profile') }}">
+            Edit Profile
+        </a>
+    </div>
+
+</section>
+
+
+<!-- APPLICATION STATISTICS -->
+
+<div class="dashboard-stats">
+
+    <article class="dashboard-card">
+        <span>Total Applications</span>
+        <strong>{{ total_apps }}</strong>
+    </article>
+
+    <article class="dashboard-card">
+        <span>Pending Applications</span>
+        <strong>{{ status_counts.Pending }}</strong>
+    </article>
+
+    <article class="dashboard-card">
+        <span>Reviewed Applications</span>
+        <strong>{{ status_counts.Reviewed }}</strong>
+    </article>
+
+    <article class="dashboard-card">
+        <span>Accepted Applications</span>
+        <strong>{{ status_counts.Accepted }}</strong>
+    </article>
+
+</div>
+
+
+<!-- PROFILE COMPLETION -->
+
+<section class="dashboard-card dashboard-section">
+
+    <h2>Profile Completion</h2>
+
+    <p class="muted">
+        Your profile is {{ profile_percent }}% complete.
+    </p>
+
+    <div class="progress-track">
+        <div class="progress-fill"
+             style="width: {{ profile_percent }}%;">
+        </div>
+    </div>
+
+    {% if profile_percent < 100 %}
+        <p class="muted">
+            Complete your profile to present your skills and education to employers.
+        </p>
+
+        <a class="text-link" href="{{ url_for('profile') }}">
+            Complete your profile →
+        </a>
+    {% else %}
+        <p>Your profile is complete!</p>
+    {% endif %}
+
+</section>
+
+
+<!-- RECENT APPLICATIONS -->
+
+<section class="section compact dashboard-section">
+
+    <div class="section-heading">
+        <h2>Recent Applications</h2>
+
+        <a class="text-link"
+           href="{{ url_for('my_applications') }}">
+            View all →
+        </a>
+    </div>
+
+    {% if applications %}
+
+    <div class="table-wrap">
+
+        <table>
+
+            <thead>
+                <tr>
+                    <th>Internship</th>
+                    <th>Company</th>
+                    <th>Applied On</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                {% for app in applications %}
+
+                <tr>
+
+                    <td>{{ app.title }}</td>
+
+                    <td>{{ app.company }}</td>
+
+                    <td>{{ app.applied_at }}</td>
+
+                    <td>
+                        <span class="status-badge status-{{ app.status|lower }}">
+                            {{ app.status }}
+                        </span>
+                    </td>
+
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+    {% else %}
+
+    <div class="empty-state">
+
+        <h3>No applications yet</h3>
+
+        <p>
+            Explore internships and submit your first application.
+        </p>
+
+        <a class="button" href="{{ url_for('internships') }}">
+            Browse Internships
+        </a>
+
+    </div>
+
+    {% endif %}
+
+</section>
+
+
+<!-- RECOMMENDED INTERNSHIPS -->
+
+<section class="dashboard-section">
+
+    <div class="section-heading">
+        <h2>Recommended Internships</h2>
+
+        <a class="text-link"
+           href="{{ url_for('internships') }}">
+            Explore all →
+        </a>
+    </div>
+
+    <div class="recommendation-grid">
+
+        {% for item in recommended_internships %}
+
+        <article class="recommendation-card">
+
+            <h3>{{ item.title }}</h3>
+
+            <strong>{{ item.company }}</strong>
+
+            <p>
+                {{ item.location }} · {{ item.work_mode }}
+            </p>
+
+            <p>
+                {{ item.stipend }} · {{ item.duration }}
+            </p>
+
+            <a href="{{ url_for('internship_detail', internship_id=item.id) }}">
+                View Internship →
+            </a>
+
+        </article>
+
+        {% else %}
+
+        <div class="empty-state">
+            <p>No new recommendations available right now.</p>
+            <a href="{{ url_for('internships') }}">
+                Browse all internships →
+            </a>
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+</section>
+
+{% endblock %}

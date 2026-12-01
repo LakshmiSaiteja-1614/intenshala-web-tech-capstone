@@ -1,0 +1,379 @@
+
+{% extends "base.html" %}
+
+{% block title %}Explore Internships | Internshala{% endblock %}
+
+{% block content %}
+
+<style>
+.internship-page {
+    max-width: 1150px;
+    margin: 35px auto;
+}
+
+.internship-heading {
+    margin-bottom: 28px;
+}
+
+.internship-heading h1 {
+    font-size: 32px;
+    margin: 10px 0;
+}
+
+.internship-filter {
+    background: white;
+    border: 1px solid #e5eaf0;
+    padding: 25px;
+    border-radius: 16px;
+    margin-bottom: 30px;
+}
+
+.filter-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 15px;
+    align-items: end;
+}
+
+.filter-grid label {
+    display: grid;
+    gap: 8px;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.filter-grid input,
+.filter-grid select {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 12px;
+    border: 1px solid #d8deea;
+    border-radius: 9px;
+    background: white;
+    font: inherit;
+}
+
+.filter-grid input:focus,
+.filter-grid select:focus {
+    outline: none;
+    border-color: #2865bd;
+}
+
+.filter-buttons {
+    display: flex;
+    gap: 10px;
+    margin-top: 20px;
+    flex-wrap: wrap;
+}
+
+.results-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 25px 0;
+}
+
+.results-header h2 {
+    font-size: 22px;
+}
+
+.results-count {
+    color: #2865bd;
+    font-weight: 700;
+}
+
+.internship-cards {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.internship-card {
+    display: flex;
+    flex-direction: column;
+    background: white;
+    padding: 23px;
+    border: 1px solid #e5eaf0;
+    border-radius: 15px;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.internship-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.06);
+}
+
+.internship-card h3 {
+    font-size: 19px;
+    margin: 15px 0 7px;
+}
+
+.internship-company {
+    color: #2865bd;
+    font-weight: 600;
+    margin-bottom: 15px;
+}
+
+.internship-info {
+    display: grid;
+    gap: 10px;
+    color: #687386;
+    font-size: 14px;
+    margin: 12px 0;
+}
+
+.internship-stipend {
+    background: #f0f6ff;
+    color: #2459a6;
+    padding: 11px;
+    border-radius: 9px;
+    font-weight: 700;
+    margin: 10px 0;
+}
+
+.internship-description {
+    color: #687386;
+    font-size: 14px;
+    line-height: 1.7;
+    margin-bottom: 20px;
+    flex-grow: 1;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.internship-card .button {
+    text-align: center;
+    display: block;
+}
+
+.internship-empty {
+    background: white;
+    border: 1px solid #e5eaf0;
+    padding: 45px 20px;
+    text-align: center;
+    border-radius: 15px;
+}
+
+.internship-empty p {
+    color: #687386;
+    margin: 12px 0 20px;
+}
+
+@media(max-width: 900px) {
+    .filter-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .internship-cards {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media(max-width: 550px) {
+    .filter-grid,
+    .internship-cards {
+        grid-template-columns: 1fr;
+    }
+
+    .internship-heading h1 {
+        font-size: 26px;
+    }
+
+    .results-header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+}
+</style>
+
+<div class="internship-page">
+
+    <!-- PAGE HEADING -->
+
+    <section class="internship-heading">
+
+        <span class="eyebrow">FIND YOUR NEXT STEP</span>
+
+        <h1>Explore Internships</h1>
+
+        <p class="muted">
+            Discover opportunities, develop your skills
+            and take the next step in your career.
+        </p>
+
+    </section>
+
+
+    <!-- SEARCH AND FILTERS -->
+
+    <form method="GET"
+          action="{{ url_for('internships') }}"
+          class="internship-filter">
+
+        <div class="filter-grid">
+
+            <label>
+                Search Internships
+
+                <input
+                    type="text"
+                    name="search"
+                    value="{{ search }}"
+                    placeholder="Role, company or keyword"
+                >
+            </label>
+
+            <label>
+                Location
+
+                <select name="location">
+
+                    <option value="">All locations</option>
+
+                    {% for item in locations %}
+                        <option value="{{ item }}"
+                            {% if location == item %}selected{% endif %}>
+                            {{ item }}
+                        </option>
+                    {% endfor %}
+
+                </select>
+            </label>
+
+            <label>
+                Category
+
+                <select name="category">
+
+                    <option value="">All categories</option>
+
+                    {% for item in categories %}
+                        <option value="{{ item }}"
+                            {% if category == item %}selected{% endif %}>
+                            {{ item }}
+                        </option>
+                    {% endfor %}
+
+                </select>
+            </label>
+
+            <label>
+                Work Mode
+
+                <select name="work_mode">
+
+                    <option value="">Any mode</option>
+
+                    {% for item in ['Remote', 'Hybrid', 'On-site'] %}
+                        <option value="{{ item }}"
+                            {% if work_mode == item %}selected{% endif %}>
+                            {{ item }}
+                        </option>
+                    {% endfor %}
+
+                </select>
+            </label>
+
+        </div>
+
+        <div class="filter-buttons">
+
+            <button class="button" type="submit">
+                Search Internships
+            </button>
+
+            <a class="button button-light"
+               href="{{ url_for('internships') }}">
+                Clear Filters
+            </a>
+
+        </div>
+
+    </form>
+
+
+    <!-- RESULTS -->
+
+    <div class="results-header">
+
+        <h2>Available Opportunities</h2>
+
+        <span class="results-count">
+            {{ internships|length }} internships found
+        </span>
+
+    </div>
+
+
+    {% if internships %}
+
+        <section class="internship-cards">
+
+            {% for item in internships %}
+
+                <article class="internship-card">
+
+                    <span class="pill">
+                        {{ item.category }}
+                    </span>
+
+                    <h3>{{ item.title }}</h3>
+
+                    <p class="internship-company">
+                        {{ item.company }}
+                    </p>
+
+                    <div class="internship-info">
+
+                        <span>📍 {{ item.location }}</span>
+
+                        <span>💼 {{ item.work_mode }}</span>
+
+                        <span>⏳ {{ item.duration }}</span>
+
+                    </div>
+
+                    <div class="internship-stipend">
+                        💰 {{ item.stipend }}
+                    </div>
+
+                    <p class="internship-description">
+                        {{ item.description }}
+                    </p>
+
+                    <a class="button button-small"
+                       href="{{ url_for('internship_detail', internship_id=item.id) }}">
+                        View Details & Apply
+                    </a>
+
+                </article>
+
+            {% endfor %}
+
+        </section>
+
+    {% else %}
+
+        <section class="internship-empty">
+
+            <h3>No Matching Internships Found</h3>
+
+            <p>
+                Try another keyword or change your filters
+                to discover more opportunities.
+            </p>
+
+            <a class="button"
+               href="{{ url_for('internships') }}">
+                Show All Internships
+            </a>
+
+        </section>
+
+    {% endif %}
+
+</div>
+
+{% endblock %}

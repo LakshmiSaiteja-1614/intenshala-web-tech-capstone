@@ -1,0 +1,273 @@
+
+{% extends "base.html" %}
+
+{% block title %}My Profile | Internshala{% endblock %}
+
+{% block content %}
+
+<style>
+.profile-page {
+    max-width: 850px;
+    margin: 35px auto;
+}
+
+.profile-header {
+    margin-bottom: 25px;
+}
+
+.profile-header h1 {
+    font-size: 32px;
+    margin: 10px 0;
+}
+
+.profile-progress-card {
+    background: linear-gradient(135deg, #eaf3ff, #f8faff);
+    padding: 25px;
+    border-radius: 16px;
+    margin-bottom: 25px;
+}
+
+.progress-info {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 13px;
+}
+
+.progress-info strong {
+    font-size: 22px;
+    color: #2459a6;
+}
+
+.progress-track {
+    height: 11px;
+    background: #d4e2f7;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.progress-fill {
+    height: 100%;
+    background: #2865bd;
+    border-radius: 20px;
+    transition: width 0.3s;
+}
+
+.profile-form-card {
+    background: white;
+    border: 1px solid #e5eaf0;
+    padding: 30px;
+    border-radius: 16px;
+}
+
+.profile-form-card h2 {
+    font-size: 21px;
+    margin-top: 0;
+    margin-bottom: 8px;
+}
+
+.profile-description {
+    color: #687386;
+    margin-bottom: 25px;
+}
+
+.profile-form {
+    display: grid;
+    gap: 19px;
+}
+
+.profile-form label {
+    display: grid;
+    gap: 8px;
+    font-weight: 600;
+}
+
+.profile-form input,
+.profile-form textarea {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 13px;
+    border: 1px solid #d8deea;
+    border-radius: 9px;
+    font: inherit;
+    font-weight: 400;
+    outline: none;
+}
+
+.profile-form input:focus,
+.profile-form textarea:focus {
+    border-color: #2865bd;
+    box-shadow: 0 0 0 3px rgba(40,101,189,0.1);
+}
+
+.profile-form textarea {
+    resize: vertical;
+}
+
+.profile-hint {
+    color: #7b8494;
+    font-size: 13px;
+    font-weight: 400;
+}
+
+.profile-save-button {
+    padding: 14px 22px;
+    border: none;
+    border-radius: 9px;
+    background: #2865bd;
+    color: white;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.profile-save-button:hover {
+    background: #194f9e;
+}
+
+@media(max-width: 600px) {
+    .profile-form-card {
+        padding: 20px;
+    }
+
+    .profile-header h1 {
+        font-size: 26px;
+    }
+}
+</style>
+
+{% set completion = (
+    (20 if profile.college else 0) +
+    (20 if profile.degree else 0) +
+    (20 if profile.graduation_year else 0) +
+    (20 if profile.skills else 0) +
+    (20 if profile.resume_link else 0)
+) %}
+
+<div class="profile-page">
+
+    <section class="profile-header">
+        <span class="eyebrow">YOUR DETAILS</span>
+        <h1>My Student Profile</h1>
+        <p class="muted">
+            Build your profile to help companies understand your education and skills.
+        </p>
+    </section>
+
+    <section class="profile-progress-card">
+
+        <div class="progress-info">
+            <div>
+                <strong>{{ completion }}%</strong>
+                <div>Profile completion</div>
+            </div>
+
+            <span>
+                {% if completion == 100 %}
+                    Complete!
+                {% elif completion >= 60 %}
+                    Almost there!
+                {% else %}
+                    Keep updating!
+                {% endif %}
+            </span>
+        </div>
+
+        <div class="progress-track">
+            <div class="progress-fill"
+                 style="width: {{ completion }}%;">
+            </div>
+        </div>
+
+        <p class="muted">
+            Complete all five sections to reach 100%.
+        </p>
+
+    </section>
+
+    <section class="profile-form-card">
+
+        <h2>Education & Professional Details</h2>
+
+        <p class="profile-description">
+            Update your information below and save your profile.
+        </p>
+
+        <form method="POST" class="profile-form">
+
+            <label>
+                College / University
+
+                <input
+                    type="text"
+                    name="college"
+                    value="{{ profile.college or '' }}"
+                    placeholder="Enter your college name"
+                >
+            </label>
+
+            <label>
+                Degree / Course
+
+                <input
+                    type="text"
+                    name="degree"
+                    value="{{ profile.degree or '' }}"
+                    placeholder="e.g. B.Tech Computer Science"
+                >
+            </label>
+
+            <label>
+                Graduation Year
+
+                <input
+                    type="number"
+                    name="graduation_year"
+                    value="{{ profile.graduation_year or '' }}"
+                    placeholder="e.g. 2027"
+                    min="2000"
+                    max="2100"
+                >
+            </label>
+
+            <label>
+                Skills
+
+                <textarea
+                    name="skills"
+                    rows="5"
+                    placeholder="Python, HTML, CSS, JavaScript..."
+                >{{ profile.skills or '' }}</textarea>
+
+                <span class="profile-hint">
+                    Add skills that you have learned or practised.
+                </span>
+            </label>
+
+            <label>
+                Resume Link (Optional)
+
+                <input
+                    type="url"
+                    name="resume_link"
+                    value="{{ profile.resume_link or '' }}"
+                    placeholder="https://..."
+                >
+
+                <span class="profile-hint">
+                    Add a link to your resume if you have one.
+                </span>
+            </label>
+
+            <button class="profile-save-button" type="submit">
+                Save My Profile
+            </button>
+
+        </form>
+
+    </section>
+
+</div>
+
+{% endblock %}

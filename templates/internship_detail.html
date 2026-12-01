@@ -1,0 +1,274 @@
+
+{% extends "base.html" %}
+
+{% block title %}{{ internship.title }} | Internshala{% endblock %}
+
+{% block content %}
+
+<style>
+.detail-page {
+    max-width: 1050px;
+    margin: 35px auto;
+}
+
+.detail-header {
+    background: linear-gradient(135deg, #eaf3ff, #f8faff);
+    padding: 35px;
+    border-radius: 18px;
+    margin-bottom: 25px;
+}
+
+.detail-header h1 {
+    font-size: 32px;
+    margin: 15px 0 8px;
+}
+
+.detail-company {
+    font-size: 19px;
+    font-weight: 600;
+    color: #2865bd;
+}
+
+.detail-meta {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 15px;
+    margin-top: 25px;
+}
+
+.meta-box {
+    background: white;
+    padding: 17px;
+    border-radius: 12px;
+    border: 1px solid #e5eaf2;
+}
+
+.meta-box small {
+    display: block;
+    color: #687386;
+    margin-bottom: 7px;
+}
+
+.meta-box strong {
+    font-size: 16px;
+}
+
+.detail-content {
+    display: grid;
+    grid-template-columns: 1fr 300px;
+    gap: 25px;
+}
+
+.detail-section, .apply-card {
+    background: white;
+    padding: 25px;
+    border: 1px solid #e7eaf0;
+    border-radius: 15px;
+    margin-bottom: 20px;
+}
+
+.detail-section h2, .apply-card h2 {
+    margin-top: 0;
+    font-size: 21px;
+}
+
+.detail-description {
+    line-height: 1.8;
+    white-space: pre-line;
+    color: #4b5563;
+}
+
+.apply-card {
+    position: sticky;
+    top: 20px;
+    height: fit-content;
+}
+
+.apply-card p {
+    color: #687386;
+    line-height: 1.6;
+}
+
+.apply-card .button {
+    display: inline-block;
+    width: 100%;
+    text-align: center;
+    box-sizing: border-box;
+    margin-top: 12px;
+    cursor: pointer;
+}
+
+.apply-card textarea {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 12px;
+    border: 1px solid #d8deea;
+    border-radius: 9px;
+    margin-top: 8px;
+    font: inherit;
+}
+
+.category-label {
+    display: inline-block;
+    background: #dceaff;
+    color: #2459a6;
+    padding: 7px 14px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+@media(max-width: 750px) {
+    .detail-content {
+        grid-template-columns: 1fr;
+    }
+
+    .apply-card {
+        position: static;
+    }
+
+    .detail-header {
+        padding: 22px;
+    }
+
+    .detail-header h1 {
+        font-size: 25px;
+    }
+}
+</style>
+
+<div class="detail-page">
+
+    <section class="detail-header">
+
+        <span class="category-label">
+            {{ internship.category }}
+        </span>
+
+        <h1>{{ internship.title }}</h1>
+
+        <div class="detail-company">
+            {{ internship.company }}
+        </div>
+
+        <div class="detail-meta">
+
+            <div class="meta-box">
+                <small>Location</small>
+                <strong>{{ internship.location }}</strong>
+            </div>
+
+            <div class="meta-box">
+                <small>Work Mode</small>
+                <strong>{{ internship.work_mode }}</strong>
+            </div>
+
+            <div class="meta-box">
+                <small>Duration</small>
+                <strong>{{ internship.duration }}</strong>
+            </div>
+
+            <div class="meta-box">
+                <small>Stipend</small>
+                <strong>{{ internship.stipend }}</strong>
+            </div>
+
+        </div>
+
+    </section>
+
+    <div class="detail-content">
+
+        <main>
+
+            <section class="detail-section">
+                <h2>About This Internship</h2>
+
+                <div class="detail-description">{{ internship.description }}</div>
+            </section>
+
+            <section class="detail-section">
+                <h2>Internship Information</h2>
+
+                <p><strong>Company:</strong> {{ internship.company }}</p>
+                <p><strong>Category:</strong> {{ internship.category }}</p>
+                <p><strong>Location:</strong> {{ internship.location }}</p>
+                <p><strong>Duration:</strong> {{ internship.duration }}</p>
+                <p><strong>Stipend:</strong> {{ internship.stipend }}</p>
+                <p><strong>Work Mode:</strong> {{ internship.work_mode }}</p>
+            </section>
+
+        </main>
+
+        <aside>
+
+            <section class="apply-card">
+
+                <h2>Apply for this Internship</h2>
+
+                {% if current_user %}
+
+                    {% if already_applied %}
+
+                        <div class="flash success">
+                            You have already applied for this internship.
+                        </div>
+
+                        <p>You can track your application status in My Applications.</p>
+
+                        <a href="{{ url_for('my_applications') }}" class="button">
+                            View My Applications
+                        </a>
+
+                    {% else %}
+
+                        <p>Submit your application and introduce yourself to the company.</p>
+
+                        <form method="POST"
+                              action="{{ url_for('apply', internship_id=internship.id) }}">
+
+                            <label for="cover_letter">
+                                Your Introduction / Cover Letter
+                            </label>
+
+                            <textarea
+                                id="cover_letter"
+                                name="cover_letter"
+                                rows="7"
+                                maxlength="2000"
+                                placeholder="Tell the company about your interests and skills..."
+                            ></textarea>
+
+                            <button class="button" type="submit">
+                                Submit Application
+                            </button>
+
+                        </form>
+
+                    {% endif %}
+
+                {% else %}
+
+                    <p>Please log in to your student account to apply.</p>
+
+                    <a href="{{ url_for('login') }}" class="button">
+                        Login to Apply
+                    </a>
+
+                    <p>New here?</p>
+
+                    <a href="{{ url_for('register') }}">
+                        Create a student account
+                    </a>
+
+                {% endif %}
+
+            </section>
+
+        </aside>
+
+    </div>
+
+</div>
+
+{% endblock %}

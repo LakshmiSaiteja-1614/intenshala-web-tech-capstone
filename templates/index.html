@@ -1,0 +1,487 @@
+
+{% extends "base.html" %}
+
+{% block title %}Internshala | Find Your Dream Internship{% endblock %}
+
+{% block content %}
+
+<style>
+.home-page {
+    max-width: 1200px;
+    margin: auto;
+}
+
+.home-hero {
+    display: grid;
+    grid-template-columns: 1.2fr 0.8fr;
+    align-items: center;
+    gap: 40px;
+    padding: 65px 40px;
+    border-radius: 22px;
+    background: linear-gradient(135deg, #eaf3ff, #f8faff);
+    overflow: hidden;
+}
+
+.home-hero h1 {
+    font-size: clamp(35px, 5vw, 54px);
+    line-height: 1.15;
+    margin: 18px 0;
+    color: #172b4d;
+}
+
+.home-hero h1 span {
+    color: #2865bd;
+}
+
+.home-hero p {
+    color: #637087;
+    line-height: 1.8;
+    font-size: 16px;
+    max-width: 550px;
+}
+
+.hero-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 25px;
+}
+
+.hero-count {
+    margin-top: 30px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.hero-count strong {
+    font-size: 32px;
+    color: #2865bd;
+}
+
+.hero-count span {
+    color: #637087;
+    font-size: 14px;
+}
+
+.hero-visual {
+    background: white;
+    padding: 35px;
+    border-radius: 20px;
+    box-shadow: 0 15px 40px rgba(35,70,120,0.09);
+}
+
+.hero-visual-icon {
+    font-size: 55px;
+    margin-bottom: 15px;
+}
+
+.hero-visual h2 {
+    font-size: 24px;
+}
+
+.hero-visual p {
+    font-size: 14px;
+}
+
+.hero-visual-line {
+    height: 10px;
+    background: #eaf0f8;
+    border-radius: 20px;
+    margin-top: 20px;
+}
+
+.hero-visual-line.short {
+    width: 65%;
+}
+
+.home-section {
+    margin-top: 55px;
+}
+
+.home-section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.home-section-heading h2 {
+    font-size: 27px;
+    margin: 8px 0;
+}
+
+.home-features {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.home-feature {
+    background: white;
+    border: 1px solid #e7ebf2;
+    padding: 25px;
+    border-radius: 15px;
+}
+
+.home-feature-icon {
+    font-size: 30px;
+    margin-bottom: 15px;
+}
+
+.home-feature h3 {
+    margin: 8px 0;
+}
+
+.home-feature p {
+    color: #687386;
+    line-height: 1.7;
+    font-size: 14px;
+}
+
+.home-jobs {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.home-job-card {
+    background: white;
+    border: 1px solid #e5eaf0;
+    padding: 23px;
+    border-radius: 15px;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.home-job-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 9px 25px rgba(0,0,0,0.06);
+}
+
+.home-job-card h3 {
+    font-size: 19px;
+    margin: 15px 0 8px;
+}
+
+.home-company {
+    color: #2865bd;
+    font-weight: 600;
+}
+
+.home-job-meta {
+    color: #687386;
+    font-size: 13px;
+    line-height: 2;
+    margin: 15px 0;
+}
+
+.home-benefits {
+    background: #f5f8fd;
+    padding: 35px;
+    border-radius: 18px;
+    margin-top: 55px;
+}
+
+.home-benefits h2 {
+    font-size: 26px;
+}
+
+.home-benefits-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    margin-top: 25px;
+}
+
+.home-benefit {
+    padding: 18px;
+    background: white;
+    border-radius: 12px;
+}
+
+.home-benefit strong {
+    display: block;
+    margin-bottom: 8px;
+}
+
+.home-benefit p {
+    color: #687386;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.home-cta {
+    text-align: center;
+    padding: 45px 20px;
+    margin: 50px 0 25px;
+    background: linear-gradient(135deg, #eaf3ff, #f8faff);
+    border-radius: 18px;
+}
+
+.home-cta h2 {
+    font-size: 28px;
+}
+
+.home-cta p {
+    color: #687386;
+    line-height: 1.7;
+}
+
+.home-cta .button {
+    display: inline-block;
+    margin-top: 15px;
+}
+
+@media(max-width: 800px) {
+    .home-hero {
+        grid-template-columns: 1fr;
+        padding: 35px 22px;
+    }
+
+    .home-features,
+    .home-jobs,
+    .home-benefits-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media(max-width: 550px) {
+    .home-features,
+    .home-jobs,
+    .home-benefits-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .home-section-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+}
+</style>
+
+<div class="home-page">
+
+    <!-- HERO SECTION -->
+
+    <section class="home-hero">
+
+        <div>
+
+            <span class="eyebrow">YOUR CAREER STARTS HERE</span>
+
+            <h1>
+                Find Your Dream Internship.
+                <span>Build Your Future.</span>
+            </h1>
+
+            <p>
+                Discover exciting internship opportunities,
+                develop practical skills, connect with companies
+                and take the first step towards your professional career.
+            </p>
+
+            <div class="hero-buttons">
+
+                <a href="{{ url_for('internships') }}" class="button">
+                    Explore Internships
+                </a>
+
+                {% if not current_user %}
+                    <a href="{{ url_for('register') }}" class="button button-light">
+                        Create Free Account
+                    </a>
+                {% endif %}
+
+            </div>
+
+            <div class="hero-count">
+                <strong>{{ total }}+</strong>
+                <span>Internship opportunities to explore</span>
+            </div>
+
+        </div>
+
+        <div class="hero-visual">
+
+            <div class="hero-visual-icon">🚀</div>
+
+            <h2>Your Career Journey Starts Here</h2>
+
+            <p>
+                Learn new skills, gain experience and
+                discover opportunities to grow.
+            </p>
+
+            <div class="hero-visual-line"></div>
+            <div class="hero-visual-line short"></div>
+
+            <div class="hero-visual-line"></div>
+            <div class="hero-visual-line short"></div>
+
+        </div>
+
+    </section>
+
+
+    <!-- FEATURES SECTION -->
+
+    <section class="home-section">
+
+        <div class="home-section-heading">
+            <div>
+                <span class="eyebrow">GET STARTED</span>
+                <h2>Everything You Need in One Place</h2>
+            </div>
+        </div>
+
+        <div class="home-features">
+
+            <article class="home-feature">
+                <div class="home-feature-icon">🔍</div>
+                <h3>Discover Internships</h3>
+                <p>
+                    Explore opportunities by job role,
+                    company, location and category.
+                </p>
+            </article>
+
+            <article class="home-feature">
+                <div class="home-feature-icon">👨‍🎓</div>
+                <h3>Build Your Profile</h3>
+                <p>
+                    Showcase your education, skills
+                    and professional information.
+                </p>
+            </article>
+
+            <article class="home-feature">
+                <div class="home-feature-icon">📋</div>
+                <h3>Track Applications</h3>
+                <p>
+                    Monitor your submitted applications
+                    and check their latest status.
+                </p>
+            </article>
+
+        </div>
+
+    </section>
+
+
+    <!-- FEATURED INTERNSHIPS -->
+
+    <section class="home-section">
+
+        <div class="home-section-heading">
+
+            <div>
+                <span class="eyebrow">HAND-PICKED OPPORTUNITIES</span>
+                <h2>Featured Internships</h2>
+            </div>
+
+            <a class="text-link" href="{{ url_for('internships') }}">
+                View All Internships →
+            </a>
+
+        </div>
+
+        <div class="home-jobs">
+
+            {% for item in featured %}
+
+                <article class="home-job-card">
+
+                    <span class="pill">
+                        {{ item.category }}
+                    </span>
+
+                    <h3>{{ item.title }}</h3>
+
+                    <p class="home-company">
+                        {{ item.company }}
+                    </p>
+
+                    <div class="home-job-meta">
+                        <div>📍 {{ item.location }}</div>
+                        <div>⏳ {{ item.duration }}</div>
+                        <div>💰 {{ item.stipend }}</div>
+                    </div>
+
+                    <a class="text-link"
+                       href="{{ url_for('internship_detail', internship_id=item.id) }}">
+                        View Details →
+                    </a>
+
+                </article>
+
+            {% else %}
+
+                <p>No internships available yet. Please check again soon.</p>
+
+            {% endfor %}
+
+        </div>
+
+    </section>
+
+
+    <!-- WHY CHOOSE US -->
+
+    <section class="home-benefits">
+
+        <span class="eyebrow">WHY INTERNShALA?</span>
+
+        <h2>Start Building Your Professional Future</h2>
+
+        <div class="home-benefits-grid">
+
+            <article class="home-benefit">
+                <strong>🎯 Career Opportunities</strong>
+                <p>
+                    Explore internship opportunities
+                    across different fields.
+                </p>
+            </article>
+
+            <article class="home-benefit">
+                <strong>💡 Practical Learning</strong>
+                <p>
+                    Improve your knowledge through
+                    real-world learning experiences.
+                </p>
+            </article>
+
+            <article class="home-benefit">
+                <strong>📈 Career Growth</strong>
+                <p>
+                    Develop your skills and prepare
+                    for future career opportunities.
+                </p>
+            </article>
+
+        </div>
+
+    </section>
+
+
+    <!-- CALL TO ACTION -->
+
+    <section class="home-cta">
+
+        <h2>Ready to Start Your Journey?</h2>
+
+        <p>
+            Explore internships and take your first step
+            towards gaining professional experience.
+        </p>
+
+        <a href="{{ url_for('internships') }}" class="button">
+            Find Internships Now
+        </a>
+
+    </section>
+
+</div>
+
+{% endblock %}

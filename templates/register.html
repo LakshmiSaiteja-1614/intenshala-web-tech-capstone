@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}Register | Internshala{% endblock %}
+{% block content %}
+<div class="auth-layout"><section class="auth-card">
+    <span class="eyebrow">JOIN INTERNShALA</span><h1>Create your account</h1>
+    <p class="muted">Create a student account to apply and track internships.</p>
+    <form method="POST" class="form">
+        <label>Full name<input name="name" required maxlength="100" placeholder="Your name"></label>
+        <label>Email address<input type="email" name="email" required placeholder="you@example.com"></label>
+        <label>Password<input type="password" name="password" required minlength="8" placeholder="At least 8 characters"></label>
+        <label>Confirm password<input type="password" name="confirm_password" required minlength="8" placeholder="Re-enter password"></label>
+        <button class="button full" type="submit">Create account</button>
+    </form>
+    <p class="form-bottom">Already registered? <a href="{{ url_for('login') }}">Log in</a></p>
+</section></div>
+{% endblock %}
